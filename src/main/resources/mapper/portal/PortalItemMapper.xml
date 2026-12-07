@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sgcc.nxrt.pms.ocp.foundation.portal.mapper.PortalItemMapper">
+
+    <!-- 显式列名 + resultMap：避免 SELECT *，字段变化时测试期即可发现 -->
+    <resultMap id="BaseResultMap" type="com.sgcc.nxrt.pms.ocp.foundation.portal.entity.PortalItem">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="status" property="status"/>
+        <result column="creator_id" property="creatorId"/>
+        <result column="creator_name" property="creatorName"/>
+        <result column="modifier_id" property="modifierId"/>
+        <result column="modifier_name" property="modifierName"/>
+        <result column="create_time" property="createTime"/>
+        <result column="modify_time" property="modifyTime"/>
+        <result column="deleted_flag" property="deletedFlag"/>
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, name, status, creator_id, creator_name, modifier_id, modifier_name,
+        create_time, modify_time, deleted_flag
+    </sql>
+
+    <!-- 分页查询：条件全部通过 #{} 绑定，排序补唯一列，避免翻页重复/漏行 -->
+    <select id="selectPageByCondition" resultMap="BaseResultMap">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM portal_item
+        WHERE deleted_flag = '0'
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="status != null and status != ''">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC, id DESC
+    </select>
+</mapper>

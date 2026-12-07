@@ -1,0 +1,31 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ocp-app-foundation-portal-svr
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${APP_DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${APP_DB_USER:postgres}
+    # 生产环境由 Nacos / 部署平台注入，禁止提交真实口令
+    password: ${APP_DB_PASSWORD:postgres}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  main:
+    banner-mode: console
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.sgcc.nxrt.pms.ocp.foundation.portal.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: input
+      logic-delete-field: deletedFlag
+      logic-delete-value: "1"
+      logic-not-delete-value: "0"
